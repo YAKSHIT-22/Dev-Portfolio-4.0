@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Yakshit Garg · Portfolio
 
-## Getting Started
+[Visit the portfolio](https://yakshit.vercel.app) · [GitHub](https://github.com/YAKSHIT-22) · [LinkedIn](https://www.linkedin.com/in/yakshit-garg/)
 
-First, run the development server:
+![A hiker watching the sun set over layers of mountains](public/art/summit.webp)
 
-```bash
+A portfolio of creative development and AI test automation work, built with Next.js, React, GSAP and Three.js.
+
+## Running locally
+
+Use Node.js 20.9 or newer. The project was built on Node 24.
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3000](http://localhost:3000). To test a production build, run `npm run build` followed by `npm start`.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Project guide
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+| File | Purpose |
+| --- | --- |
+| [app/portfolio.js](app/portfolio.js) | Projects, experience and contact links |
+| [app/page.js](app/page.js) | Homepage structure and copy |
+| [app/globals.css](app/globals.css) | Layout, typography and responsive styling |
+| [app/mount.js](app/mount.js) | GSAP transitions, navigation and motion controls |
+| [app/scene.js](app/scene.js) | Three.js flock and rotating sculpture |
+| [public/art](public/art) | Desktop and mobile landscapes and project illustrations |
 
-## Learn More
+## Rendering and accessibility
 
-To learn more about Next.js, take a look at the following resources:
+The page is pre-rendered. Three.js loads on demand and shares a renderer between two scenes. The renderer pauses when both are offscreen. Browsers without WebGL 2 display static vectors.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+GSAP 3.13.0 loads from jsDelivr. Native browser animations cover offline use. Visitors can pause motion from the opening screen, and reduced-motion preferences are respected on first load.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+[Artwork notes](docs/artwork.md) · [DM Sans license](public/fonts/OFL.txt)

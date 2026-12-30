@@ -1,76 +1,251 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fonts/dm-sans.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
 
 :root {
-  --background-start-rgb: 23, 23, 23;
-  --background-end-rgb: 255, 255, 255;
+  --ink: #12110f;
+  --paper: #f5f1e9;
+  --orange: #ff6628;
+  --edge: clamp(24px, 5.2vw, 128px);
+  --space: clamp(78px, 10vw, 208px);
 }
-
-
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; background: var(--ink) }
+body, h1, h2, h3, p { margin: 0 }
 body {
-  background: rgb(var(--background-start-rgb));
+  font-family: 'DM Sans', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased; font-optical-sizing: none;
+  color: var(--ink);
+  font-size: clamp(16px, 1.2vw, 24px);
+  letter-spacing: -.025em;
+}
+button, a { color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent }
+a { text-decoration: none }
+button { background: transparent; padding: 0; border: 0 }
+svg, img, canvas { display: block; width: 100%; height: auto }
+[hidden] { display: none !important }
+::selection { color: white; background: #603018 }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 5px }
+.skip { position: fixed; top: -100px; left: 10px; background: white; z-index: 10; padding: 10px }
+.skip:focus { top: 10px }
+.arrow { width: 1.3em; height: 1.3em; flex: none; transition: transform .35s }
+.arrow.out { transform: rotate(-45deg) }
+.arrow.down { transform: rotate(90deg) }
+.arrow.up { transform: rotate(-90deg) }
+a:hover .arrow.out { transform: translate(2px,-2px) rotate(-45deg) }
+.circle {
+  border: 1px solid; border-radius: 50%; display: grid; place-items: center;
+  width: 3em; height: 3em; transition: background-color .3s, color .3s, border-color .3s;
 }
 
-html::-webkit-scrollbar {
-  width: 0rem;
-  display:none;
+/* The terrain always reaches the bottom edge, including on ultrawide screens. */
+.hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  height: 100vh; height: 100svh; min-height: 490px;
+  padding: clamp(24px, 4.5vh, 64px) var(--edge) clamp(26px, 5vh, 64px);
+  display: flex; flex-direction: column; justify-content: space-between;
+  background: #fc6622; color: #100f0d;
 }
-
-html {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased; 
-  -moz-osx-font-smoothing: grayscale; 
-  image-rendering: optimizeQuality;
-  image-orientation: from-image;
-  image-resolution: inherit;
-  scroll-padding-top: 20px;
-  scroll-behavior: smooth;
-  scroll-snap-type: y mandatory;
+.scenery, .hero::before { position: absolute; inset: 0; z-index: -2; pointer-events: none }
+.scenery img { height: 100%; object-fit: cover; object-position: 71% 68% }
+.hero::before { content: ''; z-index: -1; background: linear-gradient(transparent 81%, #0e090529 90%, #0c080785) }
+.header, .hero-base, .header nav, .talk, .local, .scroll { display: flex; align-items: center }
+.header { justify-content: space-between; position: relative; z-index: 3; font-size: clamp(16px, 1.18vw, 24px); font-weight: 600 }
+.logo { display: block; width: clamp(56px, 4.8vw, 100px); flex: none }
+.header nav { position: absolute; left: 50%; transform: translateX(-50%); gap: 3.1vw }
+.header nav a, .closing a:not(.logo) { position: relative; padding-block: 10px }
+.header nav a::after, .closing a:not(.logo)::after {
+  content: ''; position: absolute; inset: auto 0 6px; height: 1.5px; background: currentColor;
+  transform: scaleX(0); transform-origin: right; transition: transform .35s;
 }
-@font-face {
-  font-family: "Mattone";
-  src: url("./_assets/Mattone-Regular.otf") format("truetype");
-  font-weight: normal;
-  font-style: normal;
+.header nav a:hover::after, .closing a:hover::after { transform: scaleX(1); transform-origin: left }
+.talk {
+  background: var(--ink); color: var(--paper); padding: .88em 1.42em;
+  gap: .65em; border-radius: 5em; line-height: 1; transition: background .3s, color .3s;
 }
+.talk:hover { background: var(--paper); color: var(--ink) }
+.menu { display: none }
 
-.fill-color {
-  background: linear-gradient(90deg, #ffffff 0%, #ffffff 50%, transparent 50%, transparent 100%);
-  background-clip: text;
-  color: transparent;
-  display: flex;
-  animation: background-position 2s cubic-bezier(0.445, 0.05, 0.55, 0.95);
-  background-size: 200% 100%;
+.intro { position: absolute; left: var(--edge); top: 45%; transform: translateY(-50%) }
+h1 {
+  font-size: min(14.6vw, 23vh); line-height: .85; font-weight: 660;
+  letter-spacing: -.065em; margin-left: -.025em;
 }
-
-@keyframes background-position {
-  0% {
-    background-position: 100% 100%;
-  }
-  100% {
-    background-position: 0% 0%;
-  }
-
+.line { display: block }
+.line > span { display: inline-block }
+.intro p {
+  font-weight: 550; font-size: clamp(19px, 1.86vw, 42px); letter-spacing: -.044em;
+  margin-top: clamp(28px, 4.6vh, 65px);
 }
-
-@keyframes scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(calc(-100% - 0.5rem));
-  }
+.birds { position: absolute; width: 22vw; left: 51.5%; top: 28%; pointer-events: none; color: #2f170d; aspect-ratio: 2 }
+.birds canvas, .sculpture canvas { position: absolute; inset: 0; height: 100%; width: 100% }
+.rendered > svg { visibility: hidden }
+.hero-base {
+  color: #fffaf1; font-size: clamp(14px, 1.08vw, 22px); gap: 1.5em;
+  font-weight: 500; letter-spacing: -.01em;
 }
+.scroll { gap: 1em; margin-right: auto }
+.scroll .circle, .motion { border-color: #fffaf19c }
+.scroll:hover .circle, .motion:hover { background: var(--paper); color: var(--ink) }
+.scroll:hover .arrow { transform: translateY(3px) rotate(90deg) }
+.local { column-gap: .68em }
+.local svg { width: 1.38em }
+.local time { display: flex; align-items: center; font-variant-numeric: tabular-nums }
+.local time:before { content: ''; width: 3px; height: 3px; background: currentColor; border-radius: 50%; margin-right: .68em }
+.motion { width: 2.85em; height: 2.85em; min-width: 42px; min-height: 42px }
+.motion svg { width: 1.22em }
+.motion path:last-child, .paused .motion path:first-child { display: none }
+.paused .motion path:last-child { display: block }
 
+.block { padding: var(--space) var(--edge) }
+.work { color: var(--paper); background: var(--ink) }
+h2 { font-size: clamp(50px, 8.5vw, 200px); line-height: 1; font-weight: 560; letter-spacing: -.068em }
+em { color: var(--orange); font-style: normal }
+.features { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5vw; margin: 5vw 0 var(--space) }
+.feature, .cover { display: block }
+.cover { overflow: hidden; background: #241e19; aspect-ratio: 4/3 }
+.cover img { transition: transform .9s cubic-bezier(.2,.7,.2,1) }
+.feature:hover img { transform: scale(1.055) }
+.project-heading, .meta { display: flex; justify-content: space-between; align-items: center; gap: 10px }
+.project-heading { margin: 1.55em 0 .75em }
+.project-heading h3 { font-size: clamp(36px, 3.6vw, 82px); font-weight: 540; letter-spacing: -.064em }
+.project-heading .circle { border-color: #ffffff70 }
+.feature:hover .circle { background: var(--orange); border-color: var(--orange); color: var(--ink) }
+article p, .about p:not(.statement), details p { line-height: 1.55; font-size: 1.14em; max-width: 50ch; opacity: .77 }
+article { display: flex; flex-direction: column }
+article p { margin-bottom: 1.6em }
+.meta { margin-top: auto; padding-top: .7em; border-top: 1px solid #ffffff38; font-size: .93em }
+.meta a, .closing a:not(.logo), .contact h2 a, .email { display: inline-flex; align-items: center; gap: .3em }
+.meta a { padding-block: .65em }
+.meta a:hover, .archive a:hover { color: var(--orange) }
+.eyebrow { text-transform: uppercase; font-weight: 600; font-size: .87em; letter-spacing: .075em; display: flex; align-items: center; gap: .8em; margin-bottom: 2em }
+.eyebrow::before { content: ''; width: .65em; height: .65em; border-radius: 50%; background: var(--orange) }
+.archive { border-bottom: 1px solid #ffffff38 }
+.archive a {
+  padding: 1.45em 0; display: grid; align-items: center; grid-template-columns: 1fr 40% auto;
+  border-top: 1px solid #ffffff38; transition: color .3s, padding .4s;
+}
+.archive span { font-weight: 500; font-size: clamp(24px, 2.65vw, 54px); letter-spacing: -.05em }
+.archive small, summary small { font-size: 1em; color: inherit; opacity: .78 }
+.archive .arrow { width: 2em; height: 2em; stroke-width: 1.3 }
+.archive a:hover { padding-inline: .8em }
+
+.profile { background: var(--paper); padding-top: 0 }
+.about, summary { display: grid; grid-template-columns: 34% 1fr }
+.about, .experience { padding-top: var(--space) }
+.sculpture { width: 78%; position: relative; aspect-ratio: 1; color: #fa581a; margin: 3vw 0 0 -4% }
+.statement { font-size: clamp(32px, 4.1vw, 100px); letter-spacing: -.057em; line-height: 1.07; font-weight: 520 }
+.about p+p { margin-top: 1.4em }
+.skills {
+  display: grid; grid-template-columns: 34% 34% 1fr; row-gap: 1.4em;
+  margin-top: calc(.65 * var(--space)); border-top: 1px solid #12110f4d; padding-top: 2em;
+}
+.skills h3 { font-size: 1.38em; font-weight: 560; letter-spacing: -.045em; margin-bottom: .25em }
+.skills p { opacity: .77 }
+.experience h2 { margin-bottom: .65em }
+details { border-top: 1px solid #12110f4d }
+details:last-child { border-bottom: 1px solid #12110f4d }
+summary { cursor: pointer; list-style: none; padding: 1.75em 0; align-items: center; grid-template-columns: 34% 1fr auto }
+summary::-webkit-details-marker { display: none }
+summary span { font-size: clamp(26px, 2.6vw, 60px); font-weight: 540; letter-spacing: -.05em }
+summary span small { display: block; font-size: max(16px, 1.3vw); font-weight: 400; letter-spacing: -.025em; margin-top: .2em }
+summary i { width: 1.4em; height: 1.4em; position: relative }
+summary i::before, summary i::after { content: ''; position: absolute; top: 50%; width: 100%; height: 2px; background: currentColor }
+summary i::after { transform: rotate(90deg); transition: transform .25s }
+details[open] i::after { transform: none }
+details p { margin: -.3em 6% 2em 34% }
+
+.contact { background: var(--orange); padding-bottom: 3vw }
+.contact h2 { font-size: 17vw }
+.contact h2 a { gap: .1em }
+.contact h2 .arrow { width: .95em; height: .95em; stroke-width: 1.55 }
+.contact h2 a:hover .arrow { transform: translate(6%,-6%) rotate(-45deg) }
+.email { font-size: clamp(18px, 2.1vw, 50px); position: relative; margin-top: .8em; letter-spacing: -.045em }
+.email a:hover { text-decoration: underline; text-underline-offset: 4px }
+.email [role=status] { position: absolute; top: 100%; left: 0; font-size: 15px; letter-spacing: normal }
+.copy { display: grid; place-items: center; width: 44px; height: 44px }
+.copy svg { width: 70% }
+.closing { margin-top: var(--space); padding-top: 2em; border-top: 1px solid #12110f70; display: flex; align-items: center; gap: 2em; font-weight: 600 }
+.closing .logo { margin-right: auto }
+
+@media (min-aspect-ratio: 2/1) {
+  .scenery img { object-position: 70% 65% }
+  .intro { top: 46% }
+  h1 { font-size: 21vh }
+  .intro p { font-size: 3.3vh }
+}
+@media (max-aspect-ratio: 5/4) and (min-aspect-ratio: 4/5) {
+  .scenery img { object-position: 65% bottom }
+  .intro { top: 36% }
+  h1 { font-size: 14vw }
+  .birds { left: 52%; top: 24% }
+}
+@media (max-aspect-ratio: 4/5) {
+  .scenery img { object-position: 60% 76% }
+  .intro { top: 30% }
+  h1 { font-size: min(23vw, 14.5svh) }
+  .intro p { margin-top: 3svh; font-size: min(4.85vw, 3svh) }
+  .birds { width: 38vw; top: 49%; left: 13% }
+}
+@media (max-width: 740px) {
+  :root { --edge: 6vw }
+  .hero { padding-block: 23px 25px }
+  .header { font-size: 15px }
+  .logo { width: 52px }
+  .talk { margin-left: auto; padding: .8em 1.15em }
+  .menu { display: grid; place-content: center; gap: 6px; width: 44px; height: 44px; margin: 0 -9px 0 12px }
+  .menu i { width: 25px; height: 2px; background: currentColor; transition: transform .3s }
+  .menu[aria-expanded=true] i:first-child { transform: translateY(4px) rotate(45deg) }
+  .menu[aria-expanded=true] i:last-child { transform: translateY(-4px) rotate(-45deg) }
+  .header nav { display: none; padding: 14px 24px; top: calc(100% + 12px); width: 100%; background: var(--ink); color: var(--paper); font-size: 25px; border-radius: 16px }
+  .header.is-open nav { display: grid; gap: 0 }
+  .hero-base { white-space: nowrap; font-size: 13px; gap: 11px }
+  .local { display: grid; text-align: right; row-gap: 2px }
+  .local svg, .local time:before { display: none }
+  .local time { justify-content: end; font-size: 12px }
+  .scroll { gap: 9px }
+  .scroll .circle, .motion { width: 38px; height: 38px; min-height: 38px; min-width: 38px }
+  .features { grid-template-columns: 1fr; margin-top: 38px; gap: 48px }
+  .project-heading { margin: 16px 0 10px }
+  .project-heading .circle { width: 42px; height: 42px }
+  .archive a { grid-template-columns: 1fr auto; row-gap: .25em }
+  .archive .arrow { grid-area: 1 / 2 / 3 }
+  .archive small, summary small { font-size: 15px }
+  .about, .skills { grid-template-columns: 1fr }
+  .about > div:first-child { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1em }
+  .about h2 { margin: 0 }
+  .sculpture { width: 31vw; margin: -26px 0 0 }
+  article p, .about p:not(.statement), details p { font-size: 17px }
+  summary { grid-template-columns: 1fr auto; gap: .6em }
+  summary i { grid-area: 1 / 2 / 3; width: 1.2em }
+  details p { margin-left: 0 }
+  .contact { padding-bottom: 28px }
+  .closing { gap: 16px; font-size: 14px; flex-wrap: wrap; justify-content: space-between }
+  .closing .logo { display: none }
+}
+@media (max-width: 365px) {
+  .explore { display: none }
+  .closing { gap: 10px; font-size: 13px }
+  .work h2 { font-size: 13vw }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .hero { min-height: 340px; padding-block: 12px }
+  .intro { top: 47% }
+  h1 { font-size: 19svh }
+  .intro p { font-size: 16px; margin-top: 16px }
+  .header { font-size: 14px }
+}
 @media (prefers-reduced-motion: reduce) {
-  .marquee__content {
-    animation-play-state: paused !important;
-  }
+  html { scroll-behavior: auto }
+  *, *::before, *::after { transition: none !important }
 }
-
-.marq-animation .marquee__content {
-  animation: scroll 20s linear infinite;
+html.paused { scroll-behavior: auto }
+@media (prefers-reduced-motion: no-preference) {
+  .offline .birds:not(.rendered) svg { animation: glide 8s ease-in-out infinite alternate }
+  .offline .scenery { animation: breathe 18s ease-in-out infinite alternate }
 }
+@keyframes glide { to { transform: translate(7%, -7%) rotate(-4deg) } }
+@keyframes breathe { to { transform: scale(1.038) } }
