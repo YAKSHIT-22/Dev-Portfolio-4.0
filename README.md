@@ -8,9 +8,11 @@ A portfolio of creative development and AI test automation work, built with Next
 
 ## Running locally
 
-Use Node.js 20.9 or newer. The project was built on Node 24.
+Use Node.js 26.x. With nvm, run these commands from the repository root.
 
 ```sh
+nvm install
+nvm use
 npm ci
 npm run dev
 ```
