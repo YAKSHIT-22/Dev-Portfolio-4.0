@@ -62,7 +62,7 @@ function animatePage(gsap, hero, intro) {
     for (const node of document.querySelectorAll('[data-reveal]')) {
       if (node.getBoundingClientRect().top > innerHeight * .8) observer.observe(node)
     }
-    document.querySelectorAll('.features article:first-child .project-actions a, .talk').forEach(button => {
+    document.querySelectorAll('.project-heading .circle, .talk').forEach(button => {
       const link = button.closest('a')
       const x = gsap.quickTo(button, 'x', { duration: .45, ease: 'power3.out' })
       const y = gsap.quickTo(button, 'y', { duration: .45, ease: 'power3.out' })

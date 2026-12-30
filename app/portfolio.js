@@ -4,35 +4,29 @@ export const linkedin = 'https://www.linkedin.com/in/yakshit-garg/'
 
 export const featured = [
   {
-    title: 'Dead Campus',
-    category: 'Browser game',
-    cover: 'campus.jpg',
-    alt: 'Dead Campus title screen with two survivors facing a burning university at sunset',
-    description: 'I built a 3D survival game set on a university campus. Run along walls, catch a ledge and find a rooftop route through the outbreak.',
-    stack: 'Three.js, JavaScript',
-    action: 'Play game',
-    site: 'https://dead-campus-northbridge.vercel.app/',
+    title: 'Floema',
+    cover: 'floema',
+    description: 'I rebuilt a jewellery catalogue from scratch in JavaScript, using GSAP to move between four collections inspired by a single thread.',
+    stack: 'JavaScript, GSAP',
+    site: 'https://floema-omega.vercel.app/',
+    source: github + '/floema',
   },
   {
-    title: 'OrchardAds',
-    category: 'Apple Ads',
-    cover: 'orchard.png',
-    alt: 'OrchardAds landing page with a violet orchard and the headline Apple Ads, simplified',
-    description: 'I built a workspace for App Store advertisers to track spending, spot winning keywords and automate bids across campaigns.',
-    stack: 'Next.js, TypeScript, Prisma',
-    site: 'https://www.orchardads.in/',
-    related: { title: 'TikTok edition', url: github + '/orchardads' },
+    title: 'CertifyLink',
+    cover: 'certify',
+    description: 'I built a platform for issuing and checking certificates. Organisers can customise a template, and recipients can prove authenticity with a QR code.',
+    stack: 'React, Node.js, MongoDB',
+    site: 'https://certifylink-frontend.vercel.app/',
+    source: github + '/certifylink',
   },
-  {
-    title: 'Nimo',
-    category: 'Interactive website',
-    cover: 'nimo.webp',
-    alt: 'A glowing Nimo concept robot on a car dashboard at night',
-    description: 'I built a playground for a dashboard companion. Tap, pet or tickle Nimo to see how the little robot reacts before joining the waitlist.',
-    stack: 'TypeScript, GSAP, Vite',
-    site: 'https://www.heynimo.in/',
-    related: { title: 'Source code', url: github + '/NimoCuteCompanionWebsite' },
-  },
+]
+
+export const archive = [
+  ['AALA', 'Insurance rewards prototype', 'https://aalav1.vercel.app/'],
+  ['Coding Ninjas CUIET', 'Official campus club website', 'https://coding-ninjas-cuiet.vercel.app/'],
+  ['Happiness Center', 'Chitkara University website', 'https://happiness-center.vercel.app/'],
+  ['Marble Studio', 'Studio website recreation', 'https://marble-studio.vercel.app/'],
+  ['Podcast', 'Figma to frontend', 'https://podcast-tau-bay.vercel.app/'],
 ]
 
 export const experience = [
