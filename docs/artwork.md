@@ -1,6 +1,6 @@
 # Cover artwork
 
-Generated with the built-in imagegen tool. The two work images are editorial illustrations, not product screenshots. The portrait hero uses the wide hero as its reference.
+Generated with the built-in imagegen tool. The portrait hero uses the wide hero as its reference.
 
 ## public/art/summit.webp
 
@@ -10,10 +10,8 @@ Make a WIDE cinematic landscape photograph to use edge to edge as the backdrop o
 
 Adapt the attached sunset artwork into a tall portrait format 9:19 phone wallpaper by extending the empty tangerine sky above the composition. Preserve the same fiery colors, mountain layers, huge pale golden sun, fine analog grain, tiny windswept silhouette standing on dark rocky outcrop in front of lower part of the sun. Place the SUN LOWER near bottom right at x=69%, y=65%, its diameter about 53% of image WIDTH, and the standing man's feet at x=69% and y=79%. The first 50% of the entire canvas from the top is pure empty tangerine-orange sky with only the fine film grain, rich orange red toward the top. Bottom edge near-black rocky silhouettes all the way across. No text, no graphic design, no UI, no borders, no birds. Tall narrow portrait 9:19.
 
-## public/art/floema.webp
+## Project images
 
-Create a single premium still life jewelry campaign photograph in landscape 4:3. Macro editorial image of a delicate, glistening gold wire sculptural statement ring, consisting of several fine luminous looped flowing strands like a beautiful 3D gold ribbon, resting on the edge of a dark brown craggy rock in the middle. Sharp glints and reflections, deep black shadows and deep sepia warm dark bronze muted backdrop. Grazing directional sunlight from upper left. Minimal and luxurious art direction. The entire ring is visible and occupies the central 55% of the image width. Shot on film, physical, delicate, high-end Italian jewelry. No text, no graphics, no people, no logos.
-
-## public/art/certify.webp
-
-Single landscape 4:3 high-end 3D product identity render for a digital certification platform. An oversized, thick translucent deep cobalt blue glass seal of approval medallion with smoothly rounded scalloped ridges all around its circumference and one bold raised frosted white checkmark in the center. Floating at a dynamic slight angle above two offset bright white, blank elegantly embossed fine paper certificates which just have subtle guilloche relief patterns. The checkmark and blue medallion take up the center of the image, approximately 45 percent of the width, with the paper partially cropped off at the lower right. Soft pale blue periwinkle background, very tactile, crisp glass reflections, diagonal blue caustics, clean studio lighting, long soft blue shadows, dramatic refraction. Premium industrial design, minimal, almost abstract macro. No writing, no typography, no words, no letters, no numbers, no watermarks.
+- `campus.jpg` is the title screen from the Dead Campus rain build.
+- `orchard.png` is the OrchardAds Apple Ads social cover.
+- `nimo.webp` is Nimo’s dashboard concept artwork.

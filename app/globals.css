@@ -104,35 +104,32 @@ h1 {
 .work { color: var(--paper); background: var(--ink) }
 h2 { font-size: clamp(50px, 8.5vw, 200px); line-height: 1; font-weight: 560; letter-spacing: -.068em }
 em { color: var(--orange); font-style: normal }
-.features { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5vw; margin: 5vw 0 var(--space) }
+.features { display: grid; grid-template-columns: 1fr 1fr; gap: 5vw 3.5vw; margin-top: 5vw }
 .feature, .cover { display: block }
-.cover { overflow: hidden; background: #241e19; aspect-ratio: 4/3 }
-.cover img { transition: transform .9s cubic-bezier(.2,.7,.2,1) }
-.feature:hover img { transform: scale(1.055) }
-.project-heading, .meta { display: flex; justify-content: space-between; align-items: center; gap: 10px }
-.project-heading { margin: 1.55em 0 .75em }
-.project-heading h3 { font-size: clamp(36px, 3.6vw, 82px); font-weight: 540; letter-spacing: -.064em }
-.project-heading .circle { border-color: #ffffff70 }
-.feature:hover .circle { background: var(--orange); border-color: var(--orange); color: var(--ink) }
+.cover { overflow: hidden; background: #241e19; aspect-ratio: 16/9 }
+.cover img { height: 100%; object-fit: cover; transition: transform .9s cubic-bezier(.2,.7,.2,1) }
+.feature:hover img { transform: scale(1.045) }
+article { display: flex; flex-direction: column; gap: 1.8em }
+.project-copy { display: flex; flex-direction: column; flex: 1 }
+.project-copy h3 { font-size: clamp(36px, 3.8vw, 82px); line-height: 1; font-weight: 540; letter-spacing: -.064em }
 article p, .about p:not(.statement), details p { line-height: 1.55; font-size: 1.14em; max-width: 50ch; opacity: .77 }
-article { display: flex; flex-direction: column }
-article p { margin-bottom: 1.6em }
-.meta { margin-top: auto; padding-top: .7em; border-top: 1px solid #ffffff38; font-size: .93em }
-.meta a, .closing a:not(.logo), .contact h2 a, .email { display: inline-flex; align-items: center; gap: .3em }
-.meta a { padding-block: .65em }
-.meta a:hover, .archive a:hover { color: var(--orange) }
+article p { margin: .9em 0 1.3em }
+.stack { margin-top: auto; color: #d5cec2; font-size: .92em }
+.project-actions { display: flex; align-items: center; column-gap: 1.6em; flex-wrap: wrap; margin-top: 1.25em; border-top: 1px solid #ffffff38; padding-top: .4em }
+.project-actions a, .closing a:not(.logo), .contact h2 a, .email { display: inline-flex; align-items: center; gap: .3em }
+.project-actions a { padding-block: .75em; font-weight: 580 }
+.project-actions a:hover { color: var(--orange) }
 .eyebrow { text-transform: uppercase; font-weight: 600; font-size: .87em; letter-spacing: .075em; display: flex; align-items: center; gap: .8em; margin-bottom: 2em }
 .eyebrow::before { content: ''; width: .65em; height: .65em; border-radius: 50%; background: var(--orange) }
-.archive { border-bottom: 1px solid #ffffff38 }
-.archive a {
-  padding: 1.45em 0; display: grid; align-items: center; grid-template-columns: 1fr 40% auto;
-  border-top: 1px solid #ffffff38; transition: color .3s, padding .4s;
+.project-copy .eyebrow { font-size: .78em; margin-bottom: 1.05em }
+.features article:first-child { grid-column: 1 / -1 }
+.features article:first-child .cover { aspect-ratio: 8/5 }
+@media (min-width: 741px) {
+  .features article:first-child { display: grid; grid-template-columns: 55% 1fr; gap: 4vw; align-items: center; border-bottom: 1px solid #ffffff38; padding-bottom: 5vw }
+  .features article:first-child .project-actions { border: 0; padding-top: 0 }
+  .features article:first-child .project-actions a { border-radius: 4em; color: var(--ink); background: var(--orange); padding: .8em 1.4em; gap: .65em; transition: background .3s }
+  .features article:first-child .project-actions a:hover { background: var(--paper) }
 }
-.archive span { font-weight: 500; font-size: clamp(24px, 2.65vw, 54px); letter-spacing: -.05em }
-.archive small, summary small { font-size: 1em; color: inherit; opacity: .78 }
-.archive .arrow { width: 2em; height: 2em; stroke-width: 1.3 }
-.archive a:hover { padding-inline: .8em }
-
 .profile { background: var(--paper); padding-top: 0 }
 .about, summary { display: grid; grid-template-columns: 34% 1fr }
 .about, .experience { padding-top: var(--space) }
@@ -209,11 +206,9 @@ details p { margin: -.3em 6% 2em 34% }
   .scroll { gap: 9px }
   .scroll .circle, .motion { width: 38px; height: 38px; min-height: 38px; min-width: 38px }
   .features { grid-template-columns: 1fr; margin-top: 38px; gap: 48px }
-  .project-heading { margin: 16px 0 10px }
-  .project-heading .circle { width: 42px; height: 42px }
-  .archive a { grid-template-columns: 1fr auto; row-gap: .25em }
-  .archive .arrow { grid-area: 1 / 2 / 3 }
-  .archive small, summary small { font-size: 15px }
+  .features article { gap: 22px }
+  .project-actions { font-size: 15px }
+  summary small { font-size: 15px }
   .about, .skills { grid-template-columns: 1fr }
   .about > div:first-child { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1em }
   .about h2 { margin: 0 }

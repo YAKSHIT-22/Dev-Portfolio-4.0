@@ -1,4 +1,4 @@
-import { archive, email, experience, featured, github, linkedin } from './portfolio'
+import { email, experience, featured, github, linkedin } from './portfolio'
 import Interactions from './Interactions'
 
 function Arrow({ dir = 'out' }) {
@@ -76,24 +76,30 @@ function Hero() {
 
 function Work() {
   return <section className="work block" id="work" aria-labelledby="work-title">
-    <h2 data-reveal id="work-title">Selected work<em>.</em></h2>
+    <h2 data-reveal id="work-title">Latest work<em>.</em></h2>
     <div className="features">
       {featured.map(project => <article key={project.cover} data-reveal>
-        <a className="feature" href={project.site} target="_blank" rel="noreferrer">
-          <div className="cover"><img width="1100" height="825" src={'/art/' + project.cover + '.webp'} loading="lazy" alt="" /></div>
-          <div className="project-heading">
-            <h3>{project.title}</h3><span className="circle"><Arrow /></span>
+        <a className="feature" href={project.site} target="_blank" rel="noreferrer"
+          aria-label={(project.action || 'Visit') + ' — ' + project.title}>
+          <div className="cover">
+            <img src={'/art/' + project.cover} loading="lazy" alt={project.alt} />
           </div>
         </a>
-        <p>{project.description}</p>
-        <div className="meta"><span>{project.stack}</span><a href={project.source} aria-label={project.title + ' source on GitHub'} target="_blank" rel="noreferrer">Code <Arrow /></a></div>
+        <div className="project-copy">
+          <span className="eyebrow">{project.category}</span>
+          <h3>{project.title}</h3>
+          <p>{project.description}</p>
+          <span className="stack">{project.stack}</span>
+          <div className="project-actions">
+            <a href={project.site} target="_blank" rel="noreferrer">
+              {project.action || 'Visit site'} <Arrow />
+            </a>
+            {project.related && <a href={project.related.url} target="_blank" rel="noreferrer">
+              {project.related.title} <Arrow />
+            </a>}
+          </div>
+        </div>
       </article>)}
-    </div>
-    <h3 className="eyebrow" data-reveal>More projects</h3>
-    <div className="archive">
-      {archive.map(([name, type, url]) => <a key={name} href={url} target="_blank" rel="noreferrer" data-reveal>
-        <span>{name}</span><small>{type}</small><Arrow />
-      </a>)}
     </div>
   </section>
 }
